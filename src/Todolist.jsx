@@ -9,7 +9,7 @@ export default function Todolist() {
   const addNewTask = () => {
     setTodos((prevTodos)=>{
     return  [...prevTodos, {taska:newTodo,id:uuidv4() } ]
-    });
+    }); 
     setNewTodo("");
   }
  
@@ -22,8 +22,7 @@ export default function Todolist() {
  }
 
  let upperCaseAll=()=>{
-  setTodos((todos)=>
-    todos.map((todo)=>{
+  setTodos((todos)=> todos.map((todo)=>{
     return {
       ...todo,taska:todo.taska.toUpperCase()
     }
@@ -50,10 +49,10 @@ export default function Todolist() {
   return (
     <div>
       <h3>Todo Application</h3>
-      <input placeholder="Enter task" value={newTodo} onChange={updateTodoValue} />
+      <input placeholder="Enter task"  value={newTodo} onChange={updateTodoValue} />
      &nbsp; <button onClick={addNewTask}>Add Task</button>
       <hr />
-      <ul>
+      <ol type="i">
         {todos.map((todo) =>
            <li key={todo.id}>
            <span>{todo.taska}</span>
@@ -67,7 +66,7 @@ export default function Todolist() {
           <button onClick={upperCaseAll}>Uppercase</button>
 
    
-      </ul>
+      </ol>
     </div>
   );
 }
