@@ -1,72 +1,56 @@
 import { useState } from "react";
 import { v4 as uuidv4 } from 'uuid';
- 
 
-export default function Todolist() {
-  const [todos, setTodos] = useState([{taska:"sample-task",id:uuidv4()}]);
-  const [newTodo, setNewTodo] = useState("");
+export default function Todolist(){
 
-  const addNewTask = () => {
-    setTodos((prevTodos)=>{
-    return  [...prevTodos, {taska:newTodo,id:uuidv4() } ]
-    }); 
-    setNewTodo("");
-  }
- 
-  let updateTodoValue=(event)=>{
-    setNewTodo(event.target.value);
-  }
+    const [todos,setNewTodo]=useState([{tasks:"Frist Task",id:uuidv4()}]);
+    const [newtodo,setTodo]=useState("");
 
- let deleteTodo=(id)=>{
-  setTodos((prevTodos)=>prevTodos.filter((prevTodos)=>prevTodos.id !=id));
- }
 
- let upperCaseAll=()=>{
-  setTodos((todos)=> todos.map((todo)=>{
-    return {
-      ...todo,taska:todo.taska.toUpperCase()
+    
+    let updateTodoValue=(event)=>{
+          setTodo(event.target.value); 
     }
-  }))
- };
 
- let upperCaseOne=(id)=>{
-   
-  setTodos((todos)=>
-    todos.map((todo)=>{
-   if(todo.id==id){
-     return {
-      ...todo,taska:todo.taska.toUpperCase()
+    let Addnewtask=()=>{
+        setNewTodo(prevTodos=>
+                [...prevTodos,{tasks:newtodo,id:uuidv4()}]  
+        )
+        setTodo("");
     };
-  }
-    else{
-      return todo;
-       }
-  })
-  );
-};
- 
 
-  return (
+    let DeleteTodo=(id)=>{
+        setNewTodo(detTodo=>detTodo.filter(detTodo =>detTodo.id !==id)
+        );
+    }
+
+    let ToUpperCase=()=>{
+         setNewTodo(allTodos=>allTodos.map(todo=>({...todo,tasks:todo.tasks.toUpperCase()})));
+    };
+
+return(
+
     <div>
-      <h3>Todo Application</h3>
-      <input placeholder="Enter task"  value={newTodo} onChange={updateTodoValue} />
-     &nbsp; <button onClick={addNewTask}>Add Task</button>
-      <hr />
-      <ol type="i">
-        {todos.map((todo) =>
-           <li key={todo.id}>
-           <span>{todo.taska}</span>
-           &nbsp;   &nbsp;
-           <button onClick={()=>deleteTodo(todo.id)}>delete</button>&nbsp;&nbsp;
-         <button onClick={()=>upperCaseOne(todo.id)}>Uppercaseone</button>
 
-           </li>
-          )}
-          <br />
-          <button onClick={upperCaseAll}>Uppercase</button>
+        <h3>Todo Task Management System</h3>
+        <input type="text" placeholder="Enter Task" value={newtodo} onChange={updateTodoValue}  />&nbsp; &nbsp;
+        <button onClick={Addnewtask}>Add</button>
 
-   
-      </ol>
+                <br /><br />
+                  <hr />
+                  <ol type="i">
+                {todos.map(todoinside=> <li key={todoinside.id}>
+                                        <span>{todoinside.tasks}</span>
+                                         &nbsp; &nbsp;
+
+                                       <button onClick={()=>DeleteTodo(todoinside.id)}>Delete </button>
+                                       </li>
+                      )}
+                  </ol>
+                  <button onClick={ToUpperCase}>ToUpperCaseAll</button>
+
+
     </div>
-  );
+)
+
 }
