@@ -1,7 +1,10 @@
-# TODO ADD YOUR DAAILY TASK  HERE 
+# TODO ADD YOUR DAAILY TASK HERE
 
 This is APPLICTION WHERE YOU ADD YOUR DALIY TASK...
 
+## Preview
+
+![Todo Task Management System](./assets/todo-task-management-preview.svg)
 
 # React + Vite
 
